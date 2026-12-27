@@ -19,6 +19,9 @@ Android PS2 emulator frontend built on the GPL-3.0 ARMSX2 core (`-sdk26` / ARMv8
 ## Core Requirement
 Use `libemucore.so` extracted from **`ARMSX2-3.1-sdk26.apk`** (NOT `armv8.2` / `sdk30` which requires LSE atomics / ARMv8.1).
 
+## Developer Contact
+The APK manifest includes `SSERUNJOGI SHARIF` as the developer and `+256709868378` as the developer phone. This is descriptive metadata, not a cryptographic APK signature.
+
 ## Legal
 - GPL-3.0 licensed.
 - No BIOS or game ROMs are bundled. User must import own legally obtained BIOS and games.

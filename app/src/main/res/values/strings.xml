@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ANDROID PS2 APP</string>
+    <string name="developer_name">SSERUNJOGI SHARIF</string>
+    <string name="developer_phone">+256709868378</string>
 </resources>

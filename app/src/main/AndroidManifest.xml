@@ -16,6 +16,13 @@
         android:hardwareAccelerated="true"
         android:largeHeap="true">
 
+        <meta-data
+            android:name="com.androidps2.app.DEVELOPER_NAME"
+            android:value="@string/developer_name" />
+        <meta-data
+            android:name="com.androidps2.app.DEVELOPER_PHONE"
+            android:value="@string/developer_phone" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
