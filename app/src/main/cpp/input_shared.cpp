@@ -1,5 +1,6 @@
 #include <jni.h>
 #include <android/sharedmem.h>
+#include <dlfcn.h>
 #include <sys/mman.h>
 #include <unistd.h>
 #include <atomic>
@@ -15,7 +16,11 @@ static InputState* g_input = nullptr;
 static int g_inputFd = -1;
 
 int input_attach(JNIEnv* env, jobject jSharedMemory) {
-    g_inputFd = ASharedMemory_dupFromJava(env, jSharedMemory);
+    using DupFromJava = int (*)(JNIEnv*, jobject);
+    auto dupFromJava = reinterpret_cast<DupFromJava>(
+            dlsym(RTLD_DEFAULT, "ASharedMemory_dupFromJava"));
+    if (!dupFromJava) return -1;
+    g_inputFd = dupFromJava(env, jSharedMemory);
     if (g_inputFd < 0) return -1;
     size_t sz = ASharedMemory_getSize(g_inputFd);
     if (sz < sizeof(InputState)) return -2;
