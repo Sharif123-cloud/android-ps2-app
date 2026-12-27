@@ -11,6 +11,11 @@ FetchContent_Declare(oboe
     GIT_TAG 1.9.0)
 FetchContent_MakeAvailable(oboe)
 
+# Build the static lib only: the programs target would create an executable
+# named "zstd", which libchdr then tries to link against (target name clash).
+set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(ZSTD_BUILD_STATIC ON CACHE BOOL "" FORCE)
 FetchContent_Declare(zstd
     GIT_REPOSITORY https://github.com/facebook/zstd.git
     GIT_TAG v1.5.6
@@ -35,7 +40,7 @@ target_include_directories(ps2app PRIVATE
 
 target_link_libraries(ps2app
     oboe::oboe
-    zstd::libzstd_shared
+    libzstd_static
     chdr
     log
     android
