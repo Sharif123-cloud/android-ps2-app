@@ -41,7 +41,7 @@ target_include_directories(ps2app PRIVATE
 target_link_libraries(ps2app
     oboe
     libzstd_static
-    chdr
+    chdr-static
     log
     android
     dl)
