@@ -39,7 +39,7 @@ target_include_directories(ps2app PRIVATE
     ${libchdr_SOURCE_DIR}/include)
 
 target_link_libraries(ps2app
-    oboe::oboe
+    oboe
     libzstd_static
     chdr
     log
