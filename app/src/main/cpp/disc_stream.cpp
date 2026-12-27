@@ -37,7 +37,7 @@ Disc* disc_open(const char* path) {
     if (pread(d->fd, magic, 8, 0) == 8 && memcmp(magic, "MComprHD", 8) == 0) {
         close(d->fd);
         d->fd = -1;
-        if (chd_open(path, CHD_OPEN_READ, nullptr, &d->chd) != CHDERR_OK) {
+        if (chd_open(path, CHD_OPEN_READ, nullptr, &d->chd) != CHDERR_NONE) {
             delete d;
             return nullptr;
         }
@@ -66,7 +66,7 @@ int disc_read_sector(Disc* d, uint32_t lba, uint8_t* out) {
     if (hunkIdx >= d->totalHunks) return -1;
 
     if (hunkIdx != d->cachedHunk) {
-        if (chd_read(d->chd, hunkIdx, d->hunkCache.data(), nullptr) != CHDERR_OK)
+        if (chd_read(d->chd, hunkIdx, d->hunkCache.data()) != CHDERR_NONE)
             return -2;
         d->cachedHunk = hunkIdx;
     }

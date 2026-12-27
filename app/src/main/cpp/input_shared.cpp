@@ -1,3 +1,4 @@
+#include <jni.h>
 #include <android/sharedmem.h>
 #include <sys/mman.h>
 #include <unistd.h>
