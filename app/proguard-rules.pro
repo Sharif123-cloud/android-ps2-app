@@ -1,0 +1,6 @@
+-keep class com.androidps2.app.NativeBridge { *; }
+-keep class com.androidps2.app.CoreBridge { *; }
+-keep class kr.co.iefriends.pcsx2.NativeApp { *; }
+-keepclasseswithmembernames class * { native <methods>; }
+-keep class kotlinx.serialization.** { *; }
+-dontwarn kotlinx.serialization.**
