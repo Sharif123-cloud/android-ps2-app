@@ -22,8 +22,10 @@ void disc_close(Disc* d);
 int disc_read_sector(Disc* d, uint32_t lba, uint8_t* out);
 int disc_read_serial(Disc* d, char* out, size_t outLen);
 
-int save_state_read(const char* path, size_t(*push)(void*, const void*, size_t), void* ctx);
-int save_state_write(const char* path, const void*(*next)(void*, size_t*), void* ctx);
+extern "C" int save_state_read(
+        const char* path, size_t(*push)(void*, const void*, size_t), void* ctx);
+extern "C" int save_state_write(
+        const char* path, const void*(*next)(void*, size_t*), void* ctx);
 
 static void* g_core_handle = nullptr;
 

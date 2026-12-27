@@ -42,6 +42,7 @@ target_link_libraries(ps2app
     oboe
     libzstd_static
     chdr-static
+    vulkan
     log
     android
     dl)
